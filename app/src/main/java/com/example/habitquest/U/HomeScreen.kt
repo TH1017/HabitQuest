@@ -1,5 +1,7 @@
 package com.example.habitquest.ui
 
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -8,18 +10,19 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
-import com.example.habitquest.database.HabitDao
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
-import androidx.navigation.NavController
-import androidx.compose.foundation.clickable
-import com.example.habitquest.data.Habit
-import androidx.compose.foundation.Image
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.unit.dp
+import androidx.navigation.NavController
 import com.example.habitquest.R
+import com.example.habitquest.data.Habit
+import com.example.habitquest.database.HabitDao
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import androidx.compose.ui.graphics.Color
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ButtonDefaults
 
 @Composable
 fun HomeScreen(
@@ -52,7 +55,6 @@ fun HomeScreen(
         }
 
         habits.clear()
-
         habits.addAll(savedHabits)
 
         totalXp = savedHabits.sumOf { it.xp }
@@ -60,126 +62,161 @@ fun HomeScreen(
         title = calculateTitle(totalXp)
     }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp)
+    Box(
+        modifier = Modifier.fillMaxSize()
     ) {
-        Text(" ")
+
         Image(
             painter = painterResource(
-                id = R.drawable.habitquest_logo
+                id = R.drawable.background
             ),
-            contentDescription = "HabitQuest Logo",
-                    modifier = Modifier
-                    .fillMaxWidth()
-                .height(140.dp),
-            contentScale = ContentScale.Fit
+            contentDescription = null,
+            modifier = Modifier.fillMaxSize(),
+            contentScale = ContentScale.Crop
         )
 
-        Spacer(modifier = Modifier.height(8.dp))
-
-        Text(
-            text = title
-        )
-
-        Text(
-            text = "⭐ 総XP $totalXp"
-        )
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        OutlinedTextField(
-            value = habitName,
-            onValueChange = {
-                habitName = it
-            },
-            label = {
-                Text("習慣名")
-            }
-        )
-
-        Spacer(modifier = Modifier.height(8.dp))
-
-        Button(
-            onClick = {
-                if (habitName.isNotBlank()) {
-
-                    val newHabit = Habit(
-                        name = habitName
-                    )
-
-                    habits.add(newHabit)
-
-                    scope.launch {
-                        habitDao.insertHabit(newHabit)
-                    }
-
-                    habitName = ""
-                }
-            }
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(16.dp)
         ) {
-            Text("習慣追加")
-        }
 
-        Spacer(modifier = Modifier.height(16.dp))
+            Spacer(
+                modifier = Modifier.height(16.dp)
+            )
 
-        LazyColumn {
+            Text(
+                text = "⚔️ クエスト一覧",
+                color = Color.White,
+                style = MaterialTheme.typography.headlineMedium
+            )
 
-            items(habits) { habit ->
+            Spacer(modifier = Modifier.height(8.dp))
 
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(8.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
+            Text(
+                text = title,
+                color = Color.White
+            )
 
-                    Column(
+            Text(
+                text = "⭐ 総XP $totalXp"
+            )
+
+            Spacer(
+                modifier = Modifier.height(16.dp)
+            )
+
+            OutlinedTextField(
+                value = habitName,
+                onValueChange = {
+                    habitName = it
+                },
+                label = {
+                    Text("習慣名")
+                }
+            )
+
+            Spacer(
+                modifier = Modifier.height(8.dp)
+            )
+
+            Button(
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Color(0xFF7B5CFF)
+                ),
+                onClick = {
+
+                    if (habitName.isNotBlank()) {
+
+                        val newHabit = Habit(
+                            name = habitName
+                        )
+
+                        habits.add(newHabit)
+
+                        scope.launch {
+
+                            habitDao.insertHabit(newHabit)
+
+                        }
+
+                        habitName = ""
+                    }
+                }
+            ) {
+                Text("習慣追加")
+            }
+
+            Spacer(
+                modifier = Modifier.height(16.dp)
+            )
+
+            LazyColumn {
+
+                items(habits) { habit ->
+
+                    Row(
                         modifier = Modifier
-                            .clickable {
+                            .fillMaxWidth()
+                            .padding(8.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+
+                        Column(
+                            modifier = Modifier.clickable {
+
                                 navController.navigate(
                                     "detail/${habit.id}"
                                 )
+
                             }
-                    ) {
+                        ) {
 
-                        Text(habit.name)
+                            Text(
+                                habit.name
+                            )
 
-                        Text(
-                            "Lv.${calculateLevel(habit.xp)}"
-                        )
+                            Text(
+                                "Lv.${calculateLevel(habit.xp)}"
+                            )
 
-                        Text(
-                            "XP ${habit.xp}"
-                        )
-                    }
+                            Text(
+                                "XP ${habit.xp}"
+                            )
+                        }
 
-                    Button(
-                        onClick = {
+                        Button(
+                            onClick = {
 
-                            scope.launch {
+                                scope.launch {
 
-                                withContext(Dispatchers.IO) {
+                                    withContext(Dispatchers.IO) {
 
-                                    habitDao.deleteRecordsByHabit(
-                                        habit.id
-                                    )
+                                        habitDao.deleteRecordsByHabit(
+                                            habit.id
+                                        )
 
-                                    habitDao.deleteHabit(habit)
+                                        habitDao.deleteHabit(
+                                            habit
+                                        )
+
+                                    }
+
+                                    habits.remove(habit)
+
                                 }
 
-                                habits.remove(habit)
                             }
+                        ) {
+                            Text("削除")
                         }
-                    ) {
-                        Text("削除")
                     }
                 }
             }
         }
     }
 }
+
 fun calculateTitle(totalXp: Int): String {
 
     return when {
@@ -188,10 +225,9 @@ fun calculateTitle(totalXp: Int): String {
         totalXp >= 700 -> "------継続マスター------"
         totalXp >= 300 -> "------習慣戦士------"
         totalXp >= 100 -> "------見習い冒険者------"
-        else -> "------ 習慣初心者------"
+        else -> "------習慣初心者------"
     }
 }
-
 
 fun calculateLevel(xp: Int): Int {
 

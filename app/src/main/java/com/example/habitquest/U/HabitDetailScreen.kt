@@ -1,22 +1,26 @@
 package com.example.habitquest.ui
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
-import com.example.habitquest.database.HabitDao
-import androidx.compose.runtime.rememberCoroutineScope
-import kotlinx.coroutines.launch
-import java.time.LocalDate
-import com.example.habitquest.data.HabitRecord
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import androidx.navigation.NavController
+import com.example.habitquest.R
+import com.example.habitquest.data.HabitRecord
+import com.example.habitquest.database.HabitDao
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.time.LocalDate
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.systemBars
+import androidx.compose.runtime.rememberCoroutineScope
 
 @Composable
 fun HabitDetailScreen(
@@ -40,6 +44,7 @@ fun HabitDetailScreen(
     var xp by remember {
         mutableStateOf(0)
     }
+
     var level by remember {
         mutableStateOf(1)
     }
@@ -51,9 +56,11 @@ fun HabitDetailScreen(
     val scope = rememberCoroutineScope()
 
     LaunchedEffect(Unit) {
+
         records = withContext(Dispatchers.IO) {
             habitDao.getRecordsByHabit(habitId)
         }
+
         streakCount = calculateStreak(records)
 
         val habit = withContext(Dispatchers.IO) {
@@ -62,6 +69,7 @@ fun HabitDetailScreen(
 
         xp = habit?.xp ?: 0
         level = calculateLevel(xp)
+
         badges = calculateBadges(
             records,
             streakCount,
@@ -69,138 +77,149 @@ fun HabitDetailScreen(
         )
     }
 
-
-
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(WindowInsets.systemBars.asPaddingValues())
-            .padding(16.dp)
+    Box(
+        modifier = Modifier.fillMaxSize()
     ) {
-        Button(
-            onClick = {
-                navController.popBackStack()
-            }
+
+        Image(
+            painter = painterResource(R.drawable.background),
+            contentDescription = null,
+            modifier = Modifier.fillMaxSize(),
+            contentScale = ContentScale.Crop
+        )
+
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(WindowInsets.systemBars.asPaddingValues())
+                .padding(16.dp)
         ) {
-            Text("← 戻る")
-        }
 
-        //Text(
-            //text = "Habit ID: $habitId"
-        //)
+            Button(
+                onClick = {
+                    navController.popBackStack()
+                }
+            ) {
+                Text("← 戻る")
+            }
 
-        Spacer(
-            modifier = Modifier.height(16.dp)
-        )
+            Spacer(
+                modifier = Modifier.height(16.dp)
+            )
 
-        Text(
-            text = "🔥 継続日数 ${streakCount}日"
-        )
+            Text(
+                text = "🔥 継続日数 ${streakCount}日"
+            )
 
-        Spacer(
-            modifier = Modifier.height(16.dp)
-        )
+            Spacer(
+                modifier = Modifier.height(16.dp)
+            )
 
-        Text(
-            text = "⭐ Lv.$level"
-        )
+            Text(
+                text = "⭐ Lv.$level"
+            )
 
-        Text(
-            text = "⭐ XP $xp"
-        )
+            Text(
+                text = "⭐ XP $xp"
+            )
 
-        Spacer(
-            modifier = Modifier.height(16.dp)
-        )
+            Spacer(
+                modifier = Modifier.height(16.dp)
+            )
 
-        Text("🏆 獲得バッジ")
+            Text("🏆 獲得バッジ")
 
-        badges.forEach { badge ->
-            Text(badge)
-        }
+            badges.forEach { badge ->
+                Text(badge)
+            }
 
-        Button(
-            onClick = {
+            Spacer(
+                modifier = Modifier.height(16.dp)
+            )
 
-                val today = LocalDate.now().toString()
+            Button(
+                onClick = {
 
-                scope.launch {
+                    val today = LocalDate.now().toString()
 
-                    val existingRecord = withContext(Dispatchers.IO) {
-                        habitDao.getRecordByDate(
-                            habitId = habitId,
-                            date = today
-                        )
-                    }
+                    scope.launch {
 
-                    if (existingRecord == null) {
-
-                        withContext(Dispatchers.IO) {
-                            habitDao.insertRecord(
-                                HabitRecord(
-                                    habitId = habitId,
-                                    date = today
-                                )
-                            )
-                        }
-
-                        withContext(Dispatchers.IO) {
-                            habitDao.addXp(
+                        val existingRecord = withContext(Dispatchers.IO) {
+                            habitDao.getRecordByDate(
                                 habitId = habitId,
-                                amount = 10
+                                date = today
                             )
                         }
 
-                        records = withContext(Dispatchers.IO) {
-                            habitDao.getRecordsByHabit(habitId)
+                        if (existingRecord == null) {
+
+                            withContext(Dispatchers.IO) {
+                                habitDao.insertRecord(
+                                    HabitRecord(
+                                        habitId = habitId,
+                                        date = today
+                                    )
+                                )
+                            }
+
+                            withContext(Dispatchers.IO) {
+                                habitDao.addXp(
+                                    habitId = habitId,
+                                    amount = 10
+                                )
+                            }
+
+                            records = withContext(Dispatchers.IO) {
+                                habitDao.getRecordsByHabit(habitId)
+                            }
+
+                            streakCount = calculateStreak(records)
+
+                            completedToday = true
+
+                            val updatedHabit = withContext(Dispatchers.IO) {
+                                habitDao.getHabitById(habitId)
+                            }
+
+                            xp = updatedHabit?.xp ?: 0
+                            level = calculateLevel(xp)
+
+                            badges = calculateBadges(
+                                records,
+                                streakCount,
+                                level
+                            )
                         }
-                        streakCount = calculateStreak(records)
-
-                        completedToday = true
-
-                        val updatedHabit = withContext(Dispatchers.IO) {
-                            habitDao.getHabitById(habitId)
-                        }
-
-                        xp = updatedHabit?.xp ?: 0
-                        level = calculateLevel(xp)
-                        badges = calculateBadges(
-                            records,
-                            streakCount,
-                            level
-                        )
                     }
                 }
-
+            ) {
+                Text("今日達成")
             }
-        ) {
-            Text("今日達成")
-        }
 
-        Spacer(
-            modifier = Modifier.height(16.dp)
-        )
+            Spacer(
+                modifier = Modifier.height(16.dp)
+            )
 
-        if (completedToday) {
-            Text("✅ 今日の達成を記録しました")
-        }
+            if (completedToday) {
+                Text("✅ 今日の達成を記録しました")
+            }
 
-        Spacer(
-            modifier = Modifier.height(16.dp)
-        )
+            Spacer(
+                modifier = Modifier.height(16.dp)
+            )
 
-        Text("達成履歴")
+            Text("達成履歴")
 
-        Spacer(
-            modifier = Modifier.height(8.dp)
-        )
+            Spacer(
+                modifier = Modifier.height(8.dp)
+            )
 
-        records.forEach { record ->
-            Text(record.date)
+            records.forEach { record ->
+                Text(record.date)
+            }
         }
     }
 }
-
 
 fun calculateStreak(records: List<HabitRecord>): Int {
 
@@ -220,8 +239,6 @@ fun calculateStreak(records: List<HabitRecord>): Int {
 
     return streak
 }
-
-
 
 fun calculateBadges(
     records: List<HabitRecord>,
