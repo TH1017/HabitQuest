@@ -21,6 +21,12 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.graphics.Color
 
 @Composable
 fun HabitDetailScreen(
@@ -96,6 +102,9 @@ fun HabitDetailScreen(
         ) {
 
             Button(
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Color(0xFF7B5CFF)
+                ),
                 onClick = {
                     navController.popBackStack()
                 }
@@ -107,37 +116,122 @@ fun HabitDetailScreen(
                 modifier = Modifier.height(16.dp)
             )
 
-            Text(
-                text = "🔥 継続日数 ${streakCount}日"
-            )
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(18.dp),
+                    colors = CardDefaults.cardColors(
+                        containerColor = Color.Black.copy(alpha = 0.35f)
+                    )
+                ) {
+
+                    Column(
+                        modifier = Modifier.padding(20.dp)
+                    ) {
+
+                        Text(
+                            "🔥 継続日数",
+                            style = MaterialTheme.typography.titleMedium,
+                            color = Color.White
+                        )
+
+                        Spacer(modifier = Modifier.height(8.dp))
+
+                        Text(
+                            "$streakCount 日",
+                            style = MaterialTheme.typography.headlineMedium,
+                            color = Color(0xFFFFB84D)
+                        )
+                    }
+                }
+
 
             Spacer(
                 modifier = Modifier.height(16.dp)
             )
 
-            Text(
-                text = "⭐ Lv.$level"
-            )
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(18.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = Color.Black.copy(alpha = 0.35f)
+                )
+            ) {
 
-            Text(
-                text = "⭐ XP $xp"
-            )
+                Column(
+                    modifier = Modifier.padding(20.dp)
+                ) {
 
-            Spacer(
-                modifier = Modifier.height(16.dp)
-            )
+                    Text(
+                        text = "⭐ レベル・XP",
+                        style = MaterialTheme.typography.titleMedium,
+                        color = Color.White
+                    )
 
-            Text("🏆 獲得バッジ")
+                    Spacer(modifier = Modifier.height(8.dp))
 
-            badges.forEach { badge ->
-                Text(badge)
+                    Text(
+                        text = "Lv.$level",
+                        style = MaterialTheme.typography.headlineSmall,
+                        color = Color(0xFFC69BFF)
+                    )
+
+                    Text(
+                        text = "$xp XP",
+                        style = MaterialTheme.typography.titleLarge,
+                        color = Color(0xFF6CE5FF)
+                    )
+                }
             }
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            Spacer(
+                modifier = Modifier.height(16.dp)
+            )
+
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(18.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = Color.Black.copy(alpha = 0.35f)
+                )
+            ) {
+
+                Column(
+                    modifier = Modifier.padding(20.dp)
+                ) {
+
+                    Text(
+                        text = "🏆 獲得バッジ",
+                        style = MaterialTheme.typography.titleMedium,
+                        color = Color.White
+                    )
+
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    badges.forEach { badge ->
+
+                        Text(
+                            text = badge,
+                            color = Color(0xFFFFD966),
+                            style = MaterialTheme.typography.bodyLarge
+                        )
+
+                        Spacer(modifier = Modifier.height(6.dp))
+                    }
+                }
+            }
+
+            Spacer(modifier = Modifier.height(16.dp))
 
             Spacer(
                 modifier = Modifier.height(16.dp)
             )
 
             Button(
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Color(0xFF7B5CFF)
+                ),
                 onClick = {
 
                     val today = LocalDate.now().toString()
@@ -208,14 +302,36 @@ fun HabitDetailScreen(
                 modifier = Modifier.height(16.dp)
             )
 
-            Text("達成履歴")
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(18.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = Color.Black.copy(alpha = 0.35f)
+                )
+            ) {
 
-            Spacer(
-                modifier = Modifier.height(8.dp)
-            )
+                Column(
+                    modifier = Modifier.padding(20.dp)
+                ) {
 
-            records.forEach { record ->
-                Text(record.date)
+                    Text(
+                        text = "📅 達成履歴",
+                        style = MaterialTheme.typography.titleMedium,
+                        color = Color.White
+                    )
+
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    records.forEach { record ->
+
+                        Text(
+                            text = record.date,
+                            color = Color.LightGray
+                        )
+
+                        Spacer(modifier = Modifier.height(4.dp))
+                    }
+                }
             }
         }
     }

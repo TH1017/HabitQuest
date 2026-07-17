@@ -23,6 +23,9 @@ import kotlinx.coroutines.withContext
 import androidx.compose.ui.graphics.Color
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 @Composable
 fun HomeScreen(
@@ -85,22 +88,49 @@ fun HomeScreen(
                 modifier = Modifier.height(16.dp)
             )
 
-            Text(
-                text = "⚔️ クエスト一覧",
-                color = Color.White,
-                style = MaterialTheme.typography.headlineMedium
-            )
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                colors = CardDefaults.cardColors(
+                    containerColor = Color.White.copy(alpha = 0.12f)
+                )
+            ) {
 
-            Spacer(modifier = Modifier.height(8.dp))
+                Column(
+                    modifier = Modifier.padding(20.dp)
+                ) {
 
-            Text(
-                text = title,
-                color = Color.White
-            )
+                    Text(
+                        text = "⚔️ クエスト一覧",
+                        style = MaterialTheme.typography.headlineMedium,
+                        color = Color.White
+                    )
 
-            Text(
-                text = "⭐ 総XP $totalXp"
-            )
+                    Spacer(
+                        modifier = Modifier.height(12.dp)
+                    )
+
+                    Text(
+                        text = title,
+                        style = MaterialTheme.typography.titleLarge,
+                        color = Color.White
+                    )
+
+                    Spacer(
+                        modifier = Modifier.height(8.dp)
+                    )
+
+                    Text(
+                        text = "⭐ Total XP",
+                        color = Color(0xFF7FD8FF)
+                    )
+
+                    Text(
+                        text = "$totalXp XP",
+                        style = MaterialTheme.typography.headlineSmall,
+                        color = Color(0xFF6CE5FF)
+                    )
+                }
+            }
 
             Spacer(
                 modifier = Modifier.height(16.dp)
@@ -155,60 +185,80 @@ fun HomeScreen(
 
                 items(habits) { habit ->
 
-                    Row(
+                    Card(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(8.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween
+                            .padding(vertical = 6.dp),
+                        shape = RoundedCornerShape(18.dp),
+                        colors = CardDefaults.cardColors(
+                            containerColor = Color.Black.copy(alpha = 0.35f)
+                        ),
+                        elevation = CardDefaults.cardElevation(
+                            defaultElevation = 8.dp
+                        )
                     ) {
 
-                        Column(
-                            modifier = Modifier.clickable {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(16.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
 
-                                navController.navigate(
-                                    "detail/${habit.id}"
+                            Column(
+                                modifier = Modifier.clickable {
+                                    navController.navigate(
+                                        "detail/${habit.id}"
+                                    )
+                                }
+                            ) {
+
+                                Text(
+                                    text = "📖 ${habit.name}",
+                                    style = MaterialTheme.typography.titleMedium,
+                                    color = Color.White
                                 )
 
+                                Spacer(
+                                    modifier = Modifier.height(6.dp)
+                                )
+
+                                Text(
+                                    text = "Lv.${calculateLevel(habit.xp)}",
+                                    color = Color(0xFFC69BFF)
+                                )
+
+                                Text(
+                                    text = "⭐ ${habit.xp} XP",
+                                    color = Color(0xFF6CE5FF)
+                                )
                             }
-                        ) {
 
-                            Text(
-                                habit.name
-                            )
+                            Button(
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = Color(0xFFE35D6A)
+                                ),
+                                onClick = {
 
-                            Text(
-                                "Lv.${calculateLevel(habit.xp)}"
-                            )
+                                    scope.launch {
 
-                            Text(
-                                "XP ${habit.xp}"
-                            )
-                        }
+                                        withContext(Dispatchers.IO) {
 
-                        Button(
-                            onClick = {
+                                            habitDao.deleteRecordsByHabit(
+                                                habit.id
+                                            )
 
-                                scope.launch {
+                                            habitDao.deleteHabit(
+                                                habit
+                                            )
+                                        }
 
-                                    withContext(Dispatchers.IO) {
-
-                                        habitDao.deleteRecordsByHabit(
-                                            habit.id
-                                        )
-
-                                        habitDao.deleteHabit(
-                                            habit
-                                        )
-
+                                        habits.remove(habit)
                                     }
-
-                                    habits.remove(habit)
-
                                 }
-
+                            ) {
+                                Text("削除")
                             }
-                        ) {
-                            Text("削除")
                         }
                     }
                 }
