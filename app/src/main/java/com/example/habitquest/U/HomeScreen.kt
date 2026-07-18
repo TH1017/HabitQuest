@@ -26,6 +26,10 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.foundation.background
+import androidx.compose.ui.draw.clip
 
 @Composable
 fun HomeScreen(
@@ -64,6 +68,18 @@ fun HomeScreen(
 
         title = calculateTitle(totalXp)
     }
+
+    val maxTotalXp = when {
+        totalXp >= 300 -> 500
+        totalXp >= 200 -> 300
+        totalXp >= 150 -> 200
+        totalXp >= 100 -> 150
+        totalXp >= 40 -> 100
+        else -> 40
+    }
+
+    val totalProgress = totalXp.toFloat() / maxTotalXp.toFloat()
+    val totalLevel = calculateLevel(totalXp)
 
     Box(
         modifier = Modifier.fillMaxSize()
@@ -115,6 +131,12 @@ fun HomeScreen(
                         color = Color.White
                     )
 
+                    Text(
+                        text = "⭐ Lv.$totalLevel",
+                        style = MaterialTheme.typography.titleMedium,
+                        color = Color.White
+                    )
+
                     Spacer(
                         modifier = Modifier.height(8.dp)
                     )
@@ -124,10 +146,52 @@ fun HomeScreen(
                         color = Color(0xFF7FD8FF)
                     )
 
+                    Spacer(
+                        modifier = Modifier.height(6.dp)
+                    )
+
                     Text(
                         text = "$totalXp XP",
                         style = MaterialTheme.typography.headlineSmall,
                         color = Color(0xFF6CE5FF)
+                    )
+
+                    Spacer(
+                        modifier = Modifier.height(12.dp)
+                    )
+
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(12.dp)
+                            .clip(RoundedCornerShape(50))
+                            .background(Color.White.copy(alpha = 0.15f))
+                    ) {
+
+                        Box(
+                            modifier = Modifier
+                                .fillMaxHeight()
+                                .height(12.dp)
+                                .fillMaxWidth(totalProgress)
+                                .background(
+                                    brush = Brush.horizontalGradient(
+                                        colors = listOf(
+                                            Color(0xFF7B5CFF),   // 紫
+                                            Color(0xFF6CE5FF),   // 水色
+                                            Color(0xFFFFD966)    // 金色
+                                        )
+                                    )
+                                )
+                        )
+                    }
+
+                    Spacer(
+                        modifier = Modifier.height(8.dp)
+                    )
+
+                    Text(
+                        text = "$totalXp / $maxTotalXp XP",
+                        color = Color(0xFFBFEFFF)
                     )
                 }
             }
@@ -270,11 +334,11 @@ fun HomeScreen(
 fun calculateTitle(totalXp: Int): String {
 
     return when {
-        totalXp >= 3000 -> "------伝説の習慣王------"
-        totalXp >= 1500 -> "------習慣王------"
-        totalXp >= 700 -> "------継続マスター------"
-        totalXp >= 300 -> "------習慣戦士------"
-        totalXp >= 100 -> "------見習い冒険者------"
+        totalXp >= 300 -> "------伝説の習慣王------"
+        totalXp >= 200 -> "------習慣王------"
+        totalXp >= 150 -> "------継続マスター------"
+        totalXp >= 100 -> "------習慣戦士------"
+        totalXp >= 40 -> "------見習い冒険者------"
         else -> "------習慣初心者------"
     }
 }
@@ -282,10 +346,11 @@ fun calculateTitle(totalXp: Int): String {
 fun calculateLevel(xp: Int): Int {
 
     return when {
-        xp >= 500 -> 5
-        xp >= 300 -> 4
-        xp >= 150 -> 3
-        xp >= 50 -> 2
+        xp >= 300 -> 6
+        xp >= 200 -> 5
+        xp >= 150 -> 4
+        xp >= 100 -> 3
+        xp >= 40 -> 2
         else -> 1
     }
 }

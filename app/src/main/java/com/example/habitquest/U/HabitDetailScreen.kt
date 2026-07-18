@@ -27,6 +27,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.graphics.Color
+import androidx.compose.material3.LinearProgressIndicator
 
 @Composable
 fun HabitDetailScreen(
@@ -82,6 +83,16 @@ fun HabitDetailScreen(
             level
         )
     }
+
+    val maxXp = when (level) {
+        1 -> 50
+        2 -> 150
+        3 -> 300
+        4 -> 500
+        else -> 700
+    }
+
+    val progress = xp.toFloat() / maxXp.toFloat()
 
     Box(
         modifier = Modifier.fillMaxSize()
@@ -167,19 +178,50 @@ fun HabitDetailScreen(
                         color = Color.White
                     )
 
-                    Spacer(modifier = Modifier.height(8.dp))
-
-                    Text(
-                        text = "Lv.$level",
-                        style = MaterialTheme.typography.headlineSmall,
-                        color = Color(0xFFC69BFF)
+                    Spacer(
+                        modifier = Modifier.height(8.dp)
                     )
 
-                    Text(
-                        text = "$xp XP",
-                        style = MaterialTheme.typography.titleLarge,
-                        color = Color(0xFF6CE5FF)
-                    )
+                    Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        colors = CardDefaults.cardColors(
+                            containerColor = Color.Black.copy(alpha = 0.20f)
+                        )
+                    ) {
+
+                        Column(
+                            modifier = Modifier.padding(20.dp)
+                        ) {
+
+                            Text(
+                                text = "⭐ Lv.$level",
+                                style = MaterialTheme.typography.titleLarge,
+                                color = Color.White
+                            )
+
+                            Spacer(
+                                modifier = Modifier.height(12.dp)
+                            )
+
+                            LinearProgressIndicator(
+                                progress = { progress },
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(10.dp),
+                                color = Color(0xFF6CE5FF),
+                                trackColor = Color.White.copy(alpha = 0.15f)
+                            )
+
+                            Spacer(
+                                modifier = Modifier.height(8.dp)
+                            )
+
+                            Text(
+                                text = "$xp / $maxXp XP",
+                                color = Color.LightGray
+                            )
+                        }
+                    }
                 }
             }
 
