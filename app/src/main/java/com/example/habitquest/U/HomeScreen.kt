@@ -30,6 +30,8 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.foundation.background
 import androidx.compose.ui.draw.clip
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 
 @Composable
 fun HomeScreen(
@@ -79,6 +81,15 @@ fun HomeScreen(
     }
 
     val totalProgress = totalXp.toFloat() / maxTotalXp.toFloat()
+
+    val animatedTotalProgress by animateFloatAsState(
+        targetValue = totalProgress,
+        animationSpec = tween(
+            durationMillis = 1000
+        ),
+        label = ""
+    )
+
     val totalLevel = calculateLevel(totalXp)
 
     Box(
@@ -171,8 +182,7 @@ fun HomeScreen(
                         Box(
                             modifier = Modifier
                                 .fillMaxHeight()
-                                .height(12.dp)
-                                .fillMaxWidth(totalProgress)
+                                .fillMaxWidth(animatedTotalProgress)
                                 .background(
                                     brush = Brush.horizontalGradient(
                                         colors = listOf(

@@ -28,6 +28,14 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.graphics.Color
 import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideOutVertically
+import kotlinx.coroutines.delay
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 
 @Composable
 fun HabitDetailScreen(
@@ -35,6 +43,10 @@ fun HabitDetailScreen(
     habitDao: HabitDao,
     navController: NavController
 ) {
+
+    var showXpAnimation by remember {
+        mutableStateOf(false)
+    }
 
     var completedToday by remember {
         mutableStateOf(false)
@@ -60,6 +72,9 @@ fun HabitDetailScreen(
         mutableStateOf<List<String>>(emptyList())
     }
 
+    var showLevelUp by remember {
+        mutableStateOf(false)
+    }
     val scope = rememberCoroutineScope()
 
     LaunchedEffect(Unit) {
@@ -93,6 +108,14 @@ fun HabitDetailScreen(
     }
 
     val progress = xp.toFloat() / maxXp.toFloat()
+
+    val animatedProgress by animateFloatAsState(
+        targetValue = progress,
+        animationSpec = tween(
+            durationMillis = 800
+        ),
+        label = ""
+    )
 
     Box(
         modifier = Modifier.fillMaxSize()
@@ -199,12 +222,25 @@ fun HabitDetailScreen(
                                 color = Color.White
                             )
 
+                            AnimatedVisibility(
+                                visible = showLevelUp,
+                                enter = fadeIn(),
+                                exit = fadeOut()
+                            ) {
+
+                                Text(
+                                    text = "🎉 LEVEL UP!!",
+                                    style = MaterialTheme.typography.displayMedium,
+                                    color = Color(0xFFFFD966)
+                                )
+                            }
+
                             Spacer(
                                 modifier = Modifier.height(12.dp)
                             )
 
                             LinearProgressIndicator(
-                                progress = { progress },
+                                progress = { animatedProgress },
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .height(10.dp),
@@ -220,6 +256,22 @@ fun HabitDetailScreen(
                                 text = "$xp / $maxXp XP",
                                 color = Color.LightGray
                             )
+
+                            AnimatedVisibility(
+                                visible = showXpAnimation,
+                                enter = fadeIn(),
+                                exit = fadeOut() + slideOutVertically(
+                                    targetOffsetY = { -80 }
+                                )
+                            ) {
+
+                                Text(
+                                    text = "+10 XP ✨",
+                                    color = Color(0xFFFFD966),
+                                    fontWeight = FontWeight.ExtraBold,
+                                    style = MaterialTheme.typography.displaySmall
+                                )
+                            }
                         }
                     }
                 }
@@ -317,14 +369,29 @@ fun HabitDetailScreen(
                                 habitDao.getHabitById(habitId)
                             }
 
+                            val oldLevel = level
                             xp = updatedHabit?.xp ?: 0
                             level = calculateLevel(xp)
+
+                            if (level > oldLevel) {
+                                showLevelUp = true
+
+                                delay(2000)
+
+                                showLevelUp = false
+                            }
 
                             badges = calculateBadges(
                                 records,
                                 streakCount,
                                 level
                             )
+
+                            showXpAnimation = true
+
+                            delay(1500)
+
+                            showXpAnimation = false
                         }
                     }
                 }
