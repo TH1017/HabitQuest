@@ -1,10 +1,10 @@
-package com.example.habitquest.database
+package com.ht.habitquest.database
 
 import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.Query
-import com.example.habitquest.data.Habit
-import com.example.habitquest.data.HabitRecord
+import com.ht.habitquest.data.Habit
+import com.ht.habitquest.data.HabitRecord
 import androidx.room.Delete
 
 @Dao

@@ -1,4 +1,4 @@
-package com.example.habitquest.ui
+package com.ht.habitquest.ui
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
@@ -14,9 +14,9 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
-import com.example.habitquest.R
-import com.example.habitquest.data.Habit
-import com.example.habitquest.database.HabitDao
+import com.ht.habitquest.R
+import com.ht.habitquest.data.Habit
+import com.ht.habitquest.database.HabitDao
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -26,7 +26,6 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.foundation.background
 import androidx.compose.ui.draw.clip
@@ -127,7 +126,7 @@ fun HomeScreen(
                 ) {
 
                     Text(
-                        text = "⚔️ クエスト一覧",
+                        text = "⚔️ 習慣一覧",
                         style = MaterialTheme.typography.headlineMedium,
                         color = Color.White
                     )
@@ -143,7 +142,7 @@ fun HomeScreen(
                     )
 
                     Text(
-                        text = "⭐ Lv.$totalLevel",
+                        text = " Lv.$totalLevel",
                         style = MaterialTheme.typography.titleMedium,
                         color = Color.White
                     )
@@ -201,7 +200,7 @@ fun HomeScreen(
 
                     Text(
                         text = "$totalXp / $maxTotalXp XP",
-                        color = Color(0xFFBFEFFF)
+                        color = Color(0xFF4FC3F7)
                     )
                 }
             }
@@ -344,8 +343,9 @@ fun HomeScreen(
 fun calculateTitle(totalXp: Int): String {
 
     return when {
-        totalXp >= 300 -> "------伝説の習慣王------"
-        totalXp >= 200 -> "------習慣王------"
+        totalXp >= 450 -> "------習慣ノ神------"
+        totalXp >= 350 -> "------伝説の習慣王------"
+        totalXp >= 250 -> "------習慣王------"
         totalXp >= 150 -> "------継続マスター------"
         totalXp >= 100 -> "------習慣戦士------"
         totalXp >= 40 -> "------見習い冒険者------"
@@ -356,8 +356,9 @@ fun calculateTitle(totalXp: Int): String {
 fun calculateLevel(xp: Int): Int {
 
     return when {
-        xp >= 300 -> 6
-        xp >= 200 -> 5
+        xp >= 450 -> 7
+        xp >= 350 -> 6
+        xp >= 250 -> 5
         xp >= 150 -> 4
         xp >= 100 -> 3
         xp >= 40 -> 2

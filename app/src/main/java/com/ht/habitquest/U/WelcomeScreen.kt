@@ -1,4 +1,4 @@
-package com.example.habitquest.ui
+package com.ht.habitquest.ui
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -14,7 +14,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
-import com.example.habitquest.R
+import com.ht.habitquest.R
 
 @Composable
 fun WelcomeScreen(

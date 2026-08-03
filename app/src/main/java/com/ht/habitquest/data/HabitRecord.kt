@@ -1,14 +1,14 @@
-package com.example.habitquest.data
+package com.ht.habitquest.data
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 
 @Entity
-data class Habit(
+data class HabitRecord(
     @PrimaryKey(autoGenerate = true)
     val id: Int = 0,
 
-    val name: String,
+    val habitId: Int,
 
-    val xp: Int = 0
+    val date: String
 )

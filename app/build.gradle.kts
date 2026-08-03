@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.habitquest"
+    namespace = "com.ht.habitquest"
     compileSdk {
         version = release(36) {
             minorApiLevel = 1
@@ -13,7 +13,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.example.habitquest"
+        applicationId = "com.ht.habitquest"
         minSdk = 24
         targetSdk = 36
         versionCode = 1

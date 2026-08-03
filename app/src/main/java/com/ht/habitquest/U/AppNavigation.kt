@@ -1,10 +1,10 @@
-package com.example.habitquest.ui
+package com.ht.habitquest.ui
 
 import androidx.compose.runtime.Composable
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.example.habitquest.database.HabitDao
+import com.ht.habitquest.database.HabitDao
 
 @Composable
 fun AppNavigation(habitDao: HabitDao) {

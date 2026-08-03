@@ -1,9 +1,9 @@
-package com.example.habitquest.database
+package com.ht.habitquest.database
 
 import androidx.room.Database
 import androidx.room.RoomDatabase
-import com.example.habitquest.data.Habit
-import com.example.habitquest.data.HabitRecord
+import com.ht.habitquest.data.Habit
+import com.ht.habitquest.data.HabitRecord
 
 @Database(
     entities = [Habit::class, HabitRecord::class],

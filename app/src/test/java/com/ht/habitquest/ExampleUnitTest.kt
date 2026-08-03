@@ -1,4 +1,4 @@
-package com.example.habitquest
+package com.ht.habitquest
 
 import org.junit.Test
 

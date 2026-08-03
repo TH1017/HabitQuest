@@ -1,4 +1,4 @@
-package com.example.habitquest.ui
+package com.ht.habitquest.ui
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
@@ -10,9 +10,9 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
-import com.example.habitquest.R
-import com.example.habitquest.data.HabitRecord
-import com.example.habitquest.database.HabitDao
+import com.ht.habitquest.R
+import com.ht.habitquest.data.HabitRecord
+import com.ht.habitquest.database.HabitDao
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -100,11 +100,17 @@ fun HabitDetailScreen(
     }
 
     val maxXp = when (level) {
-        1 -> 50
-        2 -> 150
-        3 -> 300
-        4 -> 500
-        else -> 700
+        1 -> 30
+        2 -> 70
+        3 -> 120
+        4 -> 210
+        5 -> 280
+        6 -> 350
+        7 -> 420
+        8 -> 490
+        9 -> 560
+        10 -> 800
+        else -> 1000
     }
 
     val progress = xp.toFloat() / maxXp.toFloat()
@@ -163,7 +169,7 @@ fun HabitDetailScreen(
                     ) {
 
                         Text(
-                            "🔥 継続日数",
+                            "🔥 連続継続日数",
                             style = MaterialTheme.typography.titleMedium,
                             color = Color.White
                         )
@@ -196,7 +202,7 @@ fun HabitDetailScreen(
                 ) {
 
                     Text(
-                        text = "⭐ レベル・XP",
+                        text = " レベル・XP",
                         style = MaterialTheme.typography.titleMedium,
                         color = Color.White
                     )
@@ -396,7 +402,7 @@ fun HabitDetailScreen(
                     }
                 }
             ) {
-                Text("今日達成")
+                Text("本日達成")
             }
 
             Spacer(
@@ -474,15 +480,47 @@ fun calculateBadges(
     val result = mutableListOf<String>()
 
     if (records.isNotEmpty()) {
-        result.add("🏅 初達成")
+        result.add("🏅 はじめの一歩")
+    }
+
+    if (streakCount >= 4) {
+        result.add("🏅 3日坊主回避")
     }
 
     if (streakCount >= 7) {
-        result.add("🏅 7日継続")
+        result.add("🏅 7日間継続")
     }
 
-    if (level >= 5) {
-        result.add("🏅 Lv.5達成")
+    if (streakCount >= 10) {
+        result.add("🏅 XPキャプテン")
+    }
+
+    if (level >= 3) {
+        result.add("🏅 習慣猛者")
+    }
+
+    if (level >= 6) {
+        result.add("🏅 極み")
+    }
+
+    if (level >= 10) {
+        result.add("🏅 カンスト")
+    }
+
+    if (streakCount >= 30) {
+        result.add("🏅 30日間継続")
+    }
+
+    if (streakCount >= 50) {
+        result.add("🏅 50日間継続")
+    }
+
+    if (streakCount >= 100) {
+        result.add("🏅 100日間継続")
+    }
+
+    if (streakCount >= 365) {
+        result.add("🏅 最高の1年")
     }
 
     return result

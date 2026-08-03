@@ -1,4 +1,4 @@
-package com.example.habitquest
+package com.ht.habitquest
 
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.ext.junit.runners.AndroidJUnit4

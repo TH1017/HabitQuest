@@ -1,4 +1,4 @@
-package com.example.habitquest.ui.theme
+package com.ht.habitquest.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
