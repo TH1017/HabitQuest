@@ -365,3 +365,20 @@ fun calculateLevel(xp: Int): Int {
         else -> 1
     }
 }
+
+fun calculateHabitLevel(xp: Int): Int {
+    return when {
+        xp >= 1000 -> 12
+        xp >= 800 -> 11
+        xp >= 560 -> 10
+        xp >= 490 -> 9
+        xp >= 420 -> 8
+        xp >= 350 -> 7
+        xp >= 280 -> 6
+        xp >= 210 -> 5
+        xp >= 120 -> 4
+        xp >= 70 -> 3
+        xp >= 30 -> 2
+        else -> 1
+    }
+}

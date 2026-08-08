@@ -90,11 +90,10 @@ fun HabitDetailScreen(
         }
 
         xp = habit?.xp ?: 0
-        level = calculateLevel(xp)
+        level = calculateHabitLevel(xp)
 
         badges = calculateBadges(
             records,
-            streakCount,
             level
         )
     }
@@ -377,7 +376,7 @@ fun HabitDetailScreen(
 
                             val oldLevel = level
                             xp = updatedHabit?.xp ?: 0
-                            level = calculateLevel(xp)
+                            level = calculateHabitLevel(xp)
 
                             if (level > oldLevel) {
                                 showLevelUp = true
@@ -389,7 +388,6 @@ fun HabitDetailScreen(
 
                             badges = calculateBadges(
                                 records,
-                                streakCount,
                                 level
                             )
 
@@ -471,27 +469,57 @@ fun calculateStreak(records: List<HabitRecord>): Int {
     return streak
 }
 
+fun calculateMaxStreak(records: List<HabitRecord>): Int {
+
+    if (records.isEmpty()) return 0
+
+    val dates = records
+        .map { LocalDate.parse(it.date) }
+        .toSet()
+
+    val sortedDates = dates.sorted()
+
+    var maxStreak = 1
+    var currentStreak = 1
+
+    for (i in 1 until sortedDates.size) {
+
+        if (sortedDates[i] == sortedDates[i - 1].plusDays(1)) {
+            currentStreak++
+        } else {
+            currentStreak = 1
+        }
+
+        if (currentStreak > maxStreak) {
+            maxStreak = currentStreak
+        }
+    }
+
+    return maxStreak
+}
+
 fun calculateBadges(
     records: List<HabitRecord>,
-    streakCount: Int,
     level: Int
 ): List<String> {
 
     val result = mutableListOf<String>()
 
+    val maxStreak = calculateMaxStreak(records)
+
     if (records.isNotEmpty()) {
         result.add("🏅 はじめの一歩")
     }
 
-    if (streakCount >= 4) {
+    if (maxStreak >= 4) {
         result.add("🏅 3日坊主回避")
     }
 
-    if (streakCount >= 7) {
+    if (maxStreak >= 7) {
         result.add("🏅 7日間継続")
     }
 
-    if (streakCount >= 10) {
+    if (maxStreak >= 10) {
         result.add("🏅 XPキャプテン")
     }
 
@@ -507,19 +535,19 @@ fun calculateBadges(
         result.add("🏅 カンスト")
     }
 
-    if (streakCount >= 30) {
+    if (maxStreak >= 30) {
         result.add("🏅 30日間継続")
     }
 
-    if (streakCount >= 50) {
+    if (maxStreak >= 50) {
         result.add("🏅 50日間継続")
     }
 
-    if (streakCount >= 100) {
+    if (maxStreak >= 100) {
         result.add("🏅 100日間継続")
     }
 
-    if (streakCount >= 365) {
+    if (maxStreak >= 365) {
         result.add("🏅 最高の1年")
     }
 
