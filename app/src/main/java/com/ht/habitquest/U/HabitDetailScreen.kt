@@ -36,6 +36,8 @@ import kotlinx.coroutines.delay
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 
 @Composable
 fun HabitDetailScreen(
@@ -136,6 +138,7 @@ fun HabitDetailScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
+                .verticalScroll(rememberScrollState())
                 .padding(WindowInsets.systemBars.asPaddingValues())
                 .padding(16.dp)
         ) {

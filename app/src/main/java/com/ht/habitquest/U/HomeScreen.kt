@@ -71,9 +71,10 @@ fun HomeScreen(
     }
 
     val maxTotalXp = when {
-        totalXp >= 300 -> 500
-        totalXp >= 200 -> 300
-        totalXp >= 150 -> 200
+        totalXp >= 450 -> 1000
+        totalXp >= 350 -> 450
+        totalXp >= 250 -> 350
+        totalXp >= 150 -> 250
         totalXp >= 100 -> 150
         totalXp >= 40 -> 100
         else -> 40
@@ -297,7 +298,7 @@ fun HomeScreen(
                                 )
 
                                 Text(
-                                    text = "Lv.${calculateLevel(habit.xp)}",
+                                    text = "Lv.${calculateHabitLevel(habit.xp)}",
                                     color = Color(0xFFC69BFF)
                                 )
 
